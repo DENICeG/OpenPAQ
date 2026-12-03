@@ -785,7 +785,11 @@ There are multiple normalizers in place right now. In case you want to create yo
 This is a very minimal normalizer which will be used if no specific normalizer is registered for the provided 
 country code.</p>
 <h3 id="register-normalizer">Register normalizer</h3>
-<p>To register a new normalizer, it needs do be added in the function <code>internal/normalization/normalize.go:NewNormalizer</code></p>
+<p>As shown in <code>internal/normalization/generic.go</code>, a normalizer registers itself from an <code>init</code> function in their own file: </p>
+<div class="highlight"><pre><span></span><code><span class="kd">func</span><span class="w"> </span><span class="nx">init</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">registerCountryNormalizer</span><span class="p">(</span><span class="kd">func</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="nx">Normalize</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">newXX</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w">   </span><span class="c1">// XX being the unique country code</span>
+<span class="p">}</span>
+</code></pre></div>
 
 
 

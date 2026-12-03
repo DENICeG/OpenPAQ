@@ -36,6 +36,10 @@ func NewCh() (*CH, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewCh() })
+}
+
 func (ch *CH) GetCountryCode() string {
 	return "ch"
 }

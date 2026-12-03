@@ -14,6 +14,17 @@ Important:
 With any major version update, breaking changes may occur that can affect the behavior, structure, or integration of OpenPAQ in your environment. It is strongly recommended to review the changelog and migration guide before upgrading to a new major version to ensure compatibility with your existing implementation.
 <br><br>
 ---
+## [5.3.0] - 2026-12-03
+### Added
+- Address normalization for Indonesia (ID)
+- Address normalization for Ukraine (UA)
+### Changed
+- Improved address normalization for United States (US)
+- Workflow for registering a new normalizer
+### Security
+- Dependencies update
+
+---
 ## [5.2.7] - 2026-11-24
 ### Added
 - Documentation for self-hosted Nominatim server

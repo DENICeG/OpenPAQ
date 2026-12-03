@@ -59,6 +59,10 @@ func NewPl() (*PL, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewPl() })
+}
+
 func (p *PL) GetCountryCode() string {
 	return "pl"
 }

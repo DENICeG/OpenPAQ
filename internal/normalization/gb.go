@@ -116,6 +116,10 @@ func NewGB() (*GB, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewGB() })
+}
+
 func (gb *GB) GetCountryCode() string {
 	return "gb"
 }

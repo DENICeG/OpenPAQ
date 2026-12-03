@@ -67,5 +67,10 @@ country code.
 
 ### Register normalizer
 
-To register a new normalizer, it needs do be added in the function `internal/normalization/normalize.go:NewNormalizer`
+As shown in `internal/normalization/generic.go`, a normalizer registers itself from an `init` function in their own file: 
 
+```go
+func init() {
+    registerCountryNormalizer(func() (Normalize, error) { return newXX() })   // XX being the unique country code
+}
+```

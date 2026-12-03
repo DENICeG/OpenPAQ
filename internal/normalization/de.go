@@ -54,6 +54,10 @@ func NewDE() (*DE, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewDE() })
+}
+
 func (g *DE) PostalCode(plz string) (string, error) {
 	plz = g.rePostalCode.ReplaceAllString(plz, "")
 	if len(plz) == 4 {

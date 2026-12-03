@@ -285,9 +285,9 @@ func (s *Service) checkHandler(ctx *gin.Context) {
 		},
 		DebugDetails: types.DebugDetails{
 			MatchSeverityConfig:     matcherConfig,
-			StreetCityMatches:       types.RemoveDuplicate(append(debugDude.StreetCityMatches)),
-			StreetPostalCodeMatches: types.RemoveDuplicate(append(debugDude.PostalCodeStreetMatches)),
-			PostalCodeCityMatches:   types.RemoveDuplicate(append(debugDude.CityPostalCodeMatches)),
+			StreetCityMatches:       types.RemoveDuplicate(debugDude.StreetCityMatches),
+			StreetPostalCodeMatches: types.RemoveDuplicate(debugDude.PostalCodeStreetMatches),
+			PostalCodeCityMatches:   types.RemoveDuplicate(debugDude.CityPostalCodeMatches),
 		},
 	}
 	if s.config.UseCaching {

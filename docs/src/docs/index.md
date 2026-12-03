@@ -16,9 +16,9 @@ Operating via a simple HTTP-Endpoint, OpenPAQ leverages [Nominatim](https://gith
 ### Key Features of OpenPAQ:
 OpenPAQ offers the following capabilities in address validation, measured with an internal benchmark of 90 correct and 40 incorrect postal addresses per country:
 
-1. International Address Validation: Provides address validation with accuracy levels of approximately 80% or higher for key European countries (DE, NL, AT, CH, FR, GB, IT, PL, DK)
-2. Correct Address Identification: Achieves a recall rate of approximately 75% or higher for most benchmarked countries in identifying correct addresses.
-3. Incorrect Address Detection: Offers an F1 score of over 75% for most benchmarked countries in identifying incorrect addresses.
+1. International Address Validation: Provides address validation with accuracy levels of approximately 85% or higher for key European countries (DE, NL, AT, CH, FR, GB, IT, PL, DK)
+2. Correct Address Identification: Achieves a recall rate of approximately 80% or higher for most benchmarked countries in identifying correct addresses.
+3. Incorrect Address Detection: Offers an F1 score of over 80% for most benchmarked countries in identifying incorrect addresses.
 
 <br>
 <div class="grid cards" markdown>
