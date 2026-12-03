@@ -102,6 +102,10 @@ func NewIT() (*IT, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewIT() })
+}
+
 func (g *IT) GetCountryCode() string {
 	return "it"
 }

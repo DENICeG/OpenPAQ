@@ -58,6 +58,11 @@ func newES() (*ES, error) {
 		reCity:              reCity,
 	}, nil
 }
+
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return newES() })
+}
+
 func (es *ES) ReplaceSpanishLetters(s string) string {
 	s = strings.ReplaceAll(s, "í", "i")
 	s = strings.ReplaceAll(s, "ç", "c")

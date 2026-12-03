@@ -47,6 +47,10 @@ func newNL() (*NL, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return newNL() })
+}
+
 func (nl *NL) GetCountryCode() string {
 	return "nl"
 }

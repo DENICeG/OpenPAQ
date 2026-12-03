@@ -42,10 +42,16 @@ func (lm *ListMatcher) Register(cc string, dbConfig types2.DatabaseConfig, match
 			panic(err)
 		}
 
-		lm.checker = append(lm.checker, de.NewDE(de.NewDatabase(dbConfig), deNormalizer, matcherConfig))
+		lm.RegisterChecker(de.NewDE(de.NewDatabase(dbConfig), deNormalizer, matcherConfig))
 	}
 
 	return nil
+}
+
+// RegisterChecker adds a country matcher. Register uses it for the built-in
+// countries; it also allows plugging in other implementations (e.g. in tests).
+func (lm *ListMatcher) RegisterChecker(checker CountryMatcher) {
+	lm.checker = append(lm.checker, checker)
 }
 
 func (lm *ListMatcher) GetConfig() algorithms.MatchSeverityConfig {

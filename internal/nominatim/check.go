@@ -8,10 +8,31 @@ import (
 	"errors"
 	"maps"
 	"openPAQ/internal/algorithms"
+	"openPAQ/internal/normalization"
 	"openPAQ/internal/types"
 	"strings"
 	"sync"
 )
+
+// usDirectionalPenalty lowers the similarity of US street matches that only
+// succeeded because a directional was missing on one side.
+const usDirectionalPenalty = 0.9
+
+// streetMatchConfig returns the street matching config for a country.
+func streetMatchConfig(base algorithms.MatchSeverityConfig, countryCode string) algorithms.MatchSeverityConfig {
+	config := base
+
+	switch countryCode {
+	case "pl", "es", "it", "de", "gb", "id":
+		config.AllowPartialMatch = true
+		config.AllowPartialCompareListMatch = true
+	case "us":
+		config.OptionalTokens = normalization.USDirectionalWords()
+		config.OptionalTokensPenalty = usDirectionalPenalty
+	}
+
+	return config
+}
 
 func getInputLanguages(nominatimLanguages []string, inputCC string) []string {
 	var additionalCountryCodes []string
@@ -73,7 +94,10 @@ func (nom *Nominatim) request(ctx context.Context, reqParams nominatimRequestPar
 			}, "", l)
 
 			if errSearchString != nil && errParameter != nil {
+				// requests for all languages run in parallel
+				writeProtection.Lock()
 				nominatimError = errors.Join(errSearchString, errParameter)
+				writeProtection.Unlock()
 				return
 			}
 
@@ -129,16 +153,7 @@ func (nom *Nominatim) CityStreetCheck(ctx context.Context, input types.Normalize
 
 			for _, nominatimResult := range nominatimResults {
 
-				validateConfigStreet := nom.config
-
-				if input.CountryCode == "pl" ||
-					input.CountryCode == "es" ||
-					input.CountryCode == "it" ||
-					input.CountryCode == "de" ||
-					input.CountryCode == "gb" {
-					validateConfigStreet.AllowPartialMatch = true
-					validateConfigStreet.AllowPartialCompareListMatch = true
-				}
+				validateConfigStreet := streetMatchConfig(nom.config, input.CountryCode)
 
 				streetMatch, streetMatchRrr := algorithms.GetMatches(street, nominatimResult.Street, validateConfigStreet)
 				if streetMatchRrr != nil || len(streetMatch) < 1 {
@@ -238,16 +253,7 @@ func (nom *Nominatim) PostalCodeStreetCheck(ctx context.Context, input types.Nor
 
 			nominatimResults = removeDuplicatesParsedResult(nominatimResults)
 
-			validateConfigStreet := nom.config
-
-			if input.CountryCode == "pl" ||
-				input.CountryCode == "es" ||
-				input.CountryCode == "it" ||
-				input.CountryCode == "de" ||
-				input.CountryCode == "gb" {
-				validateConfigStreet.AllowPartialMatch = true
-				validateConfigStreet.AllowPartialCompareListMatch = true
-			}
+			validateConfigStreet := streetMatchConfig(nom.config, input.CountryCode)
 
 			for _, nominatimResult := range nominatimResults {
 

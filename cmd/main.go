@@ -16,7 +16,10 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
-func init() {
+// configureLogging sets up logrus from LOG_LEVEL (required) and LOG_FORMAT.
+// It is called at the start of main instead of in init, so tests can set the
+// environment before it runs.
+func configureLogging() {
 	loglevel := lookupEnv("LOG_LEVEL")
 	level, err := log.ParseLevel(loglevel)
 	if err != nil {
@@ -51,6 +54,7 @@ func lookupEnv(s string) string {
 }
 
 func main() {
+	configureLogging()
 
 	clickhouseEnabledString := lookupEnv("CLICKHOUSE_ENABLED")
 	clickhouseEnabled := false

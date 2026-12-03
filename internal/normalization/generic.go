@@ -36,6 +36,10 @@ func NewGeneric() (*Generic, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return NewGeneric() })
+}
+
 func (g *Generic) GetCountryCode() string {
 	return "generic"
 }

@@ -73,6 +73,10 @@ func newDK() (*DK, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return newDK() })
+}
+
 func (dk *DK) GetCountryCode() string {
 	return "dk"
 }

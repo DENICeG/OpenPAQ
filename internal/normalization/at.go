@@ -52,6 +52,10 @@ func newAT() (*AT, error) {
 	}, nil
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return newAT() })
+}
+
 func (at *AT) GetCountryCode() string {
 	return "at"
 }

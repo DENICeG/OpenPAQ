@@ -75,6 +75,10 @@ func newFR() (*fr, error) {
 
 }
 
+func init() {
+	registerCountryNormalizer(func() (Normalize, error) { return newFR() })
+}
+
 func (g *fr) GetCountryCode() string {
 	return "fr"
 }

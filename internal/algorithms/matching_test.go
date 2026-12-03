@@ -6,6 +6,7 @@ package algorithms
 import (
 	"github.com/hbollon/go-edlib"
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -347,5 +348,114 @@ func TestGetMatches(t *testing.T) {
 				t.Errorf("GetMatches() got: %v, expected %v", res, test.expected)
 			}
 		})
+	}
+}
+
+var testDirectionals = []string{"east", "north", "northeast", "northwest", "south", "southeast", "southwest", "west"}
+
+func TestSplitOptionalTokens(t *testing.T) {
+	tests := []struct {
+		name        string
+		input       string
+		wantCore    string
+		wantRemoved []string
+	}{
+		{name: "leading", input: "southwest bowerman drive", wantCore: "bowerman drive", wantRemoved: []string{"southwest"}},
+		{name: "trailing", input: "paces ferry road northwest", wantCore: "paces ferry road", wantRemoved: []string{"northwest"}},
+		{name: "leading and trailing sorted", input: "west main street north", wantCore: "main street", wantRemoved: []string{"north", "west"}},
+		{name: "middle is kept", input: "old north church road", wantCore: "old north church road", wantRemoved: nil},
+		{name: "none", input: "main street", wantCore: "main street", wantRemoved: nil},
+		{name: "single word left", input: "west broadway", wantCore: "broadway", wantRemoved: []string{"west"}},
+		{name: "only directionals are kept", input: "north", wantCore: "north", wantRemoved: nil},
+		{name: "empty", input: "", wantCore: "", wantRemoved: nil},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			core, removed := splitOptionalTokens(test.input, testDirectionals)
+			if core != test.wantCore {
+				t.Errorf("core: got %q, want %q", core, test.wantCore)
+			}
+			if !slices.Equal(removed, test.wantRemoved) {
+				t.Errorf("removed: got %q, want %q", removed, test.wantRemoved)
+			}
+		})
+	}
+}
+
+func TestGetMatchesOptionalTokens(t *testing.T) {
+	config := MatchSeverityConfig{
+		Algorithm:             edlib.DamerauLevenshtein,
+		AlgorithmThreshold:    0.8,
+		OptionalTokens:        testDirectionals,
+		OptionalTokensPenalty: 0.9,
+	}
+
+	tests := []struct {
+		name           string
+		input          string
+		compareTo      []string
+		wantValue      string
+		wantSimilarity float32
+		wantPartial    bool
+	}{
+		{name: "missing leading directional in input", input: "bowerman drive", compareTo: []string{"southwest bowerman drive"}, wantValue: "southwest bowerman drive", wantSimilarity: 0.9, wantPartial: true},
+		{name: "missing trailing directional in input", input: "paces ferry road", compareTo: []string{"paces ferry road northwest"}, wantValue: "paces ferry road northwest", wantSimilarity: 0.9, wantPartial: true},
+		{name: "missing directional in compare list", input: "north tryon street", compareTo: []string{"tryon street"}, wantValue: "tryon street", wantSimilarity: 0.9, wantPartial: true},
+		{name: "prefix vs suffix with same directional", input: "north main street", compareTo: []string{"main street north"}, wantValue: "main street north", wantSimilarity: 0.9, wantPartial: true},
+		{name: "exact match keeps full similarity", input: "southwest bowerman drive", compareTo: []string{"southwest bowerman drive"}, wantValue: "southwest bowerman drive", wantSimilarity: 1, wantPartial: false},
+		{name: "picks the matching directional", input: "paces ferry road southeast", compareTo: []string{"paces ferry road northwest", "paces ferry road southeast"}, wantValue: "paces ferry road southeast", wantSimilarity: 1, wantPartial: false},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			res, err := GetMatches(test.input, test.compareTo, config)
+			if err != nil {
+				t.Fatalf("got error %v, want nil", err)
+			}
+			if res[0].Value != test.wantValue || res[0].WasPartial != test.wantPartial {
+				t.Errorf("got %+v, want value %q partial %v", res[0], test.wantValue, test.wantPartial)
+			}
+			if diff := res[0].Similarity - test.wantSimilarity; diff > 0.001 || diff < -0.001 {
+				t.Errorf("similarity: got %v, want %v", res[0].Similarity, test.wantSimilarity)
+			}
+		})
+	}
+}
+
+func TestGetMatchesOptionalTokensNoMatch(t *testing.T) {
+	config := MatchSeverityConfig{
+		Algorithm:             edlib.DamerauLevenshtein,
+		AlgorithmThreshold:    0.8,
+		OptionalTokens:        testDirectionals,
+		OptionalTokensPenalty: 0.9,
+	}
+
+	tests := []struct {
+		name      string
+		input     string
+		compareTo []string
+	}{
+		{name: "conflicting directionals", input: "paces ferry road southeast", compareTo: []string{"paces ferry road northwest"}},
+		{name: "north vs south", input: "north main street", compareTo: []string{"south main street"}},
+		{name: "single word left is a different street", input: "broadway", compareTo: []string{"west broadway"}},
+		{name: "conflicting directionals with single word left", input: "west broadway", compareTo: []string{"east broadway"}},
+		{name: "different street after removing directional", input: "bowerman drive", compareTo: []string{"southwest murray boulevard"}},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			res, err := GetMatches(test.input, test.compareTo, config)
+			if err == nil {
+				t.Errorf("got %+v, want no match", res)
+			}
+		})
+	}
+}
+
+func TestGetMatchesWithoutOptionalTokensUnchanged(t *testing.T) {
+	config := MatchSeverityConfig{
+		Algorithm:          edlib.DamerauLevenshtein,
+		AlgorithmThreshold: 0.8,
+	}
+	if res, err := GetMatches("bowerman drive", []string{"southwest bowerman drive"}, config); err == nil {
+		t.Errorf("got %+v, want no match without optional tokens", res)
 	}
 }
