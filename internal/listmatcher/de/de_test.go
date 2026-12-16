@@ -304,10 +304,10 @@ func TestCityStreetCheck(t *testing.T) {
 
 	// same config as used in implementation
 	matcherConfig := algorithms.MatchSeverityConfig{
-		Algorithm:                     edlib.Lcs,
+		Algorithm:                     edlib.DamerauLevenshtein,
 		AlgorithmThreshold:            0.9,
 		DeListMatchAlgorithmThreshold: 0.9,
-		PartialAlgorithm:              edlib.Lcs,
+		PartialAlgorithm:              edlib.DamerauLevenshtein,
 		PartialAlgorithmThreshold:     1,
 	}
 
@@ -439,10 +439,10 @@ func TestPostalCodeStreetCheck(t *testing.T) {
 
 	// same config as used in implementation
 	matcherConfig := algorithms.MatchSeverityConfig{
-		Algorithm:                     edlib.Lcs,
+		Algorithm:                     edlib.DamerauLevenshtein,
 		AlgorithmThreshold:            0.8,
 		DeListMatchAlgorithmThreshold: 0.8,
-		PartialAlgorithm:              edlib.Lcs,
+		PartialAlgorithm:              edlib.DamerauLevenshtein,
 		PartialAlgorithmThreshold:     1,
 	}
 
@@ -565,9 +565,9 @@ func TestPostalCodeCityCheck(t *testing.T) {
 
 	// same config as used in implementation
 	matcherConfig := algorithms.MatchSeverityConfig{
-		Algorithm:                 edlib.Lcs,
+		Algorithm:                 edlib.DamerauLevenshtein,
 		AlgorithmThreshold:        0.9,
-		PartialAlgorithm:          edlib.Lcs,
+		PartialAlgorithm:          edlib.DamerauLevenshtein,
 		PartialAlgorithmThreshold: 1,
 	}
 

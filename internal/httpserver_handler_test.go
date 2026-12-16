@@ -439,7 +439,7 @@ func (f fakeCountryMatcher) GetCountryCode() string {
 	return f.countryCode
 }
 
-var listMatcherConfig = algorithms.MatchSeverityConfig{Algorithm: edlib.Jaro, AlgorithmThreshold: 0.74}
+var listMatcherConfig = algorithms.MatchSeverityConfig{Algorithm: edlib.DamerauLevenshtein, AlgorithmThreshold: 0.74}
 
 func newListMatcherService(t *testing.T, list types.PairMatching, api fakeNominatimAPI) *Service {
 	t.Helper()

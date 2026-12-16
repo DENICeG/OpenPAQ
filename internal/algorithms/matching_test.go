@@ -24,7 +24,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "word",
 			compareTo: []string{"word"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 1,
 			},
 			expected: []MatchResult{
@@ -42,7 +42,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "stuff",
 			compareTo: []string{"word"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 1,
 			},
 			expected:  nil,
@@ -54,7 +54,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "wordz",
 			compareTo: []string{"word"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 1,
 			},
 			expected:  nil,
@@ -66,7 +66,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "wordz",
 			compareTo: []string{"word"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 0.8,
 			},
 			expected: []MatchResult{
@@ -84,7 +84,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "word",
 			compareTo: []string{"word", "word2", "word33"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 0.6,
 			},
 			expected: []MatchResult{
@@ -112,7 +112,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "word",
 			compareTo: []string{"word"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 1,
 				AllowPartialMatch:  true,
 			},
@@ -131,7 +131,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "word asdf",
 			compareTo: []string{"word", "word asdfg"},
 			config: MatchSeverityConfig{
-				Algorithm:                 edlib.Lcs,
+				Algorithm:                 edlib.DamerauLevenshtein,
 				AlgorithmThreshold:        1,
 				PartialAlgorithmThreshold: 1,
 				AllowPartialMatch:         true,
@@ -151,7 +151,7 @@ func TestGetMatches(t *testing.T) {
 			input:     "word asdf",
 			compareTo: []string{"word", "word asdf"},
 			config: MatchSeverityConfig{
-				Algorithm:          edlib.Lcs,
+				Algorithm:          edlib.DamerauLevenshtein,
 				AlgorithmThreshold: 1,
 				AllowPartialMatch:  true,
 			},
@@ -175,16 +175,16 @@ func TestGetMatches(t *testing.T) {
 			input:     "word asdf",
 			compareTo: []string{"word1"},
 			config: MatchSeverityConfig{
-				Algorithm:                 edlib.Lcs,
+				Algorithm:                 edlib.DamerauLevenshtein,
 				AlgorithmThreshold:        1,
 				AllowPartialMatch:         true,
-				PartialAlgorithm:          edlib.Lcs,
+				PartialAlgorithm:          edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold: 0.5,
 			},
 			expected: []MatchResult{
 				{
 					Value:      "word1",
-					Similarity: 0.33333334,
+					Similarity: 0.44444445,
 					WasPartial: true,
 				},
 			},
@@ -196,9 +196,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "word",
 			compareTo: []string{"stuff before word1", "word two"},
 			config: MatchSeverityConfig{
-				Algorithm:                    edlib.Lcs,
+				Algorithm:                    edlib.DamerauLevenshtein,
 				AlgorithmThreshold:           0.9,
-				PartialAlgorithm:             edlib.Lcs,
+				PartialAlgorithm:             edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:    0.8,
 				AllowPartialMatch:            true,
 				AllowPartialCompareListMatch: true,
@@ -223,9 +223,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "word",
 			compareTo: []string{"stuff before word1", "word two"},
 			config: MatchSeverityConfig{
-				Algorithm:                    edlib.Lcs,
+				Algorithm:                    edlib.DamerauLevenshtein,
 				AlgorithmThreshold:           0.9,
-				PartialAlgorithm:             edlib.Lcs,
+				PartialAlgorithm:             edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:    1,
 				AllowPartialMatch:            true,
 				AllowPartialCompareListMatch: true,
@@ -245,9 +245,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "stuff word",
 			compareTo: []string{"stuff before word1", "word two"},
 			config: MatchSeverityConfig{
-				Algorithm:                    edlib.Lcs,
+				Algorithm:                    edlib.DamerauLevenshtein,
 				AlgorithmThreshold:           0.9,
-				PartialAlgorithm:             edlib.Lcs,
+				PartialAlgorithm:             edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:    0.8,
 				AllowPartialMatch:            true,
 				AllowPartialCompareListMatch: true,
@@ -260,7 +260,7 @@ func TestGetMatches(t *testing.T) {
 				},
 				{
 					Value:      "word two",
-					Similarity: 0,
+					Similarity: 0.2,
 					WasPartial: true,
 				},
 			},
@@ -272,9 +272,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "stuff word",
 			compareTo: []string{"stuff before word1", "word1 two"},
 			config: MatchSeverityConfig{
-				Algorithm:                    edlib.Lcs,
+				Algorithm:                    edlib.DamerauLevenshtein,
 				AlgorithmThreshold:           0.9,
-				PartialAlgorithm:             edlib.Lcs,
+				PartialAlgorithm:             edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:    1,
 				AllowPartialMatch:            true,
 				AllowPartialCompareListMatch: true,
@@ -294,9 +294,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "stuff word",
 			compareTo: []string{"stuff before word1", "word two"},
 			config: MatchSeverityConfig{
-				Algorithm:                    edlib.Lcs,
+				Algorithm:                    edlib.DamerauLevenshtein,
 				AlgorithmThreshold:           0.9,
-				PartialAlgorithm:             edlib.Lcs,
+				PartialAlgorithm:             edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:    1,
 				AllowPartialMatch:            true,
 				AllowPartialCompareListMatch: true,
@@ -305,7 +305,7 @@ func TestGetMatches(t *testing.T) {
 			expected: []MatchResult{
 				{
 					Value:      "word two",
-					Similarity: 0,
+					Similarity: 0.2,
 					WasPartial: true,
 				},
 			},
@@ -317,9 +317,9 @@ func TestGetMatches(t *testing.T) {
 			input:     "stuff before word stuff behind",
 			compareTo: []string{"word stuff"},
 			config: MatchSeverityConfig{
-				Algorithm:                          edlib.Lcs,
+				Algorithm:                          edlib.DamerauLevenshtein,
 				AlgorithmThreshold:                 0.9,
-				PartialAlgorithm:                   edlib.Lcs,
+				PartialAlgorithm:                   edlib.DamerauLevenshtein,
 				PartialAlgorithmThreshold:          1,
 				AllowPartialMatch:                  true,
 				AllowCombineAllForwardCombinations: true,

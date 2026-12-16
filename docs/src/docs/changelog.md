@@ -14,6 +14,12 @@ Important:
 With any major version update, breaking changes may occur that can affect the behavior, structure, or integration of OpenPAQ in your environment. It is strongly recommended to review the changelog and migration guide before upgrading to a new major version to ensure compatibility with your existing implementation.
 <br><br>
 ---
+## [5.3.2] - 2026-12-16
+### Changed
+- Unittests now use the same algorithm as productive code
+### Security
+- Dependencies update
+---
 ## [5.3.0] - 2026-12-03
 ### Added
 - Address normalization for Indonesia (ID)
