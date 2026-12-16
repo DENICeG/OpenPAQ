@@ -144,7 +144,7 @@ func comparePairmatching(first, second types.PairMatching) error {
 
 func TestCityStreetCheck(t *testing.T) {
 	config := algorithms.MatchSeverityConfig{
-		Algorithm:          edlib.Lcs,
+		Algorithm:          edlib.DamerauLevenshtein,
 		AlgorithmThreshold: 0.65,
 	}
 
@@ -435,7 +435,7 @@ func TestCityStreetCheck(t *testing.T) {
 
 func TestPostalCodeStreetCheck(t *testing.T) {
 	config := algorithms.MatchSeverityConfig{
-		Algorithm:          edlib.Lcs,
+		Algorithm:          edlib.DamerauLevenshtein,
 		AlgorithmThreshold: 0.65,
 	}
 
@@ -606,7 +606,7 @@ func TestPostalCodeStreetCheck(t *testing.T) {
 
 func TestPostalCodeCityCheck(t *testing.T) {
 	config := algorithms.MatchSeverityConfig{
-		Algorithm:          edlib.Lcs,
+		Algorithm:          edlib.DamerauLevenshtein,
 		AlgorithmThreshold: 0.65,
 	}
 
